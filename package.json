@@ -1,0 +1,11 @@
+{
+  "name": "sweaterbot-99",
+  "version": "1.0.0",
+  "description": "SweaterBot 99: Gloriously tacky 1998 Ugly-Sweater GitHub Repo Auditor running on Fly.io Sprites + GitHub Sprites Connector (Hack-mas 2026)",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/sweaterbot.test.mjs"
+  },
+  "license": "MIT"
+}
