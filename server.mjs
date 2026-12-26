@@ -46,13 +46,11 @@ export function discoverGitHubGateway() {
       stdio: ["ignore", "pipe", "ignore"],
     }).trim();
     const parsed = JSON.parse(out);
-    const cand = Array.isArray(parsed.candidates) && parsed.candidates[0];
     const gwUrl =
-      cand?.gateway_url ||
-      cand?.base_url ||
-      cand?.proxy_url ||
-      cand?.url ||
-      (cand?.id ? `http://sprite.internal/v1/gateway/github/${cand.id}` : "");
+      (parsed.match === "connected" && parsed.connector?.gateway_base_url) ||
+      parsed.connector?.gateway_base_url ||
+      (Array.isArray(parsed.candidates) && parsed.candidates[0]?.gateway_base_url) ||
+      "";
     if (gwUrl && /^https?:\/\//.test(gwUrl) && !gwUrl.includes("/connectors/new")) {
       return {
         mode: "sprites-connector",
