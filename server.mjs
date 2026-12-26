@@ -42,14 +42,21 @@ export function discoverGitHubGateway() {
   try {
     const out = execSync("sprite-env connectors find github", {
       encoding: "utf8",
-      timeout: 1500,
+      timeout: 2000,
       stdio: ["ignore", "pipe", "ignore"],
     }).trim();
-    const match = out.match(/https?:\/\/[^\s"']+/);
-    if (match) {
+    const parsed = JSON.parse(out);
+    const cand = Array.isArray(parsed.candidates) && parsed.candidates[0];
+    const gwUrl =
+      cand?.gateway_url ||
+      cand?.base_url ||
+      cand?.proxy_url ||
+      cand?.url ||
+      (cand?.id ? `http://sprite.internal/v1/gateway/github/${cand.id}` : "");
+    if (gwUrl && /^https?:\/\//.test(gwUrl) && !gwUrl.includes("/connectors/new")) {
       return {
         mode: "sprites-connector",
-        gatewayUrl: match[0].replace(/\/+$/, ""),
+        gatewayUrl: gwUrl.replace(/\/+$/, ""),
         source: "sprite-env connectors find github",
       };
     }
